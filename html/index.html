@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<html>
+<head>
+<title>Nikos Praktikum</title>
+</head>
+<body>
+<h1>Willkommen auf meinem Praktikanten-Server!</h1>
+<div id="output"></div>
+<p>Hier ist der Live-Status meines Minecraft-Servers:</p>
+<a href="http://192.168.2.44:3001" target="_blank">Uptime Status</a>
+<br>
+<br>
+<br>
+<p>Hier geht es zum NBA Scoreboard:</p>
+<a href="http://192.168.2.44/basketball.html" target="_blank">NBA Scoreboard</a>
+<!-- Hier ist der Trick für Uptime Kuma: Wir rufen die öffentliche Statusseite auf -->
+<iframe src="http://192.168.2.44:3001" width="100%" height="600px" style="border:none;"></iframe>
+<iframe src="http://192.168.2.44/basketball.html" width="100%" height="600px" style="border:none;"></iframe>
+<script>
+    const response = await axios.get(
+  "https://wttr.in/Berlin?format=3"
+);
+console.log(response.data);
+</script>
+<script>
+async function loadWeather() {
+  const response = await axios.get("https://wttr.in/München?format=4");
+
+  // dein HTML aus der Response holen
+  let html = response.data;
+
+  // falls es escaped ist → umwandeln
+  html = html
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">");
+
+  // ins HTML einsetzen
+  document.getElementById("output").innerHTML = html;
+}
+
+loadWeather();
+</script>
+
+</body>
+</html>

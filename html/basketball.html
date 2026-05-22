@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nikos NBA Scoreboard</title>
+    <style>
+        /* CSS: Das Aussehen (Trikots und Farbe) */
+        body { 
+            font-family: 'Courier New', Courier, monospace; 
+            background-color: #1a1a1a; 
+            color: white; 
+            text-align: center; 
+        }
+        .scoreboard { 
+            display: flex; 
+            justify-content: center; 
+            gap: 50px; 
+            margin-top: 50px; 
+        }
+        .team { 
+            background-color: #2115D1; 
+            padding: 30px; 
+            border-radius: 15px; 
+            border: 3px solid #000000; 
+            width: 250px; 
+        }
+        .score { 
+            font-size: 100px; 
+            color: #FFF5F5; 
+            margin: 20px 0; 
+            text-shadow: 0 0 10px #2473BF;
+        }
+        button { 
+            background-color: #00FFFF; 
+            color: black; 
+            border: none; 
+            padding: 10px 20px; 
+            margin: 5px; 
+            font-size: 18px;
+            font-weight: bold; 
+            cursor: pointer; 
+            border-radius: 5px; 
+        }
+        button:hover { background-color: #cc7a00; }
+        .reset { margin-top: 40px; background-color: #cc0000; color: white; }
+        .reset:hover { background-color: #990000; }
+    </style>
+</head>
+<body>
+    <h1>LIVE: Nikos Basketball Arena </h1>
+
+    <div class="scoreboard">
+        <!-- Team 1 -->
+        <div class="team">
+            <h2>Minnesota Timberwolevs (HOME)</h2>
+            <div id="scoreHome" class="score">0</div>
+            <button onclick="addPoints('home', 1)">+1</button>
+            <button onclick="addPoints('home', 2)">+2</button>
+            <button onclick="addPoints('home', 3)">+3</button>
+        </div>
+
+        <!-- Team 2 -->
+        <div class="team">
+            <h2>Philadelpia 76-siexers (GUEST)</h2>
+            <div id="scoreGuest" class="score">0</div>
+            <button onclick="addPoints('guest', 1)">+1</button>
+            <button onclick="addPoints('guest', 2)">+2</button>
+            <button onclick="addPoints('guest', 3)">+3</button>
+        </div>
+    </div>
+
+    <button class="reset" onclick="resetScore()">NEUES SPIEL (RESET)</button>
+
+    <!-- JavaScript: Das Gehirn (Hier wird gerechnet) -->
+    <script>
+        // Wir erzeugen zwei Variablen, die den Punktestand speichern
+        let pointsHome = 0;
+        let pointsGuest = 0;
+
+        // Diese Funktion wird aufgerufen, wenn du einen Button klickst
+        function addPoints(team, amount) {
+            if (team === 'home') {
+                pointsHome = pointsHome + amount;
+                document.getElementById('scoreHome').innerText = pointsHome;
+            } else if (team === 'guest') {
+                pointsGuest = pointsGuest + amount;
+                document.getElementById('scoreGuest').innerText = pointsGuest;
+            }
+        }
+
+        // Diese Funktion setzt alles auf 0 zurück
+        function resetScore() {
+            pointsHome = 0;
+            pointsGuest = 0;
+            document.getElementById('scoreHome').innerText = pointsHome;
+            document.getElementById('scoreGuest').innerText = pointsGuest;
+        }
+    </script>
+</body>
+</html>
